@@ -1,0 +1,19 @@
+{
+  "title": "Alertas - Status Global",
+  "description": "Visão geral de alertas disparados na infraestrutura.",
+  "widgets": [
+    {
+      "definition": {
+        "title": "Monitores em Estado de Alerta",
+        "type": "manage_status",
+        "query": "status:alert env:producao",
+        "sort": "status,asc",
+        "summary_type": "monitors",
+        "display_format": "countsAndList"
+      },
+      "layout": { "x": 0, "y": 0, "width": 12, "height": 4 }
+    }
+  ],
+  "layout_type": "ordered",
+  "is_read_only": false
+}

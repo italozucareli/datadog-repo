@@ -1,0 +1,11 @@
+init_config:
+
+instances:
+  - host: 10.0.0.50
+    port: 22
+    username: datadog_probe
+    # O agente apenas checa se o serviço responde ao handshake inicial
+    check_type: ssh
+    tags:
+      - "env:producao"
+      - "target:internal_db"

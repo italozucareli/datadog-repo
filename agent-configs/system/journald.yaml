@@ -1,0 +1,10 @@
+logs:
+  - type: journald
+    path: /var/log/journal/
+    service: kernel-journal
+    source: journald
+    # Filtra apenas por alertas de nível crítico, erro ou aviso
+    include_units:
+      - sshd.service
+      - docker.service
+    tags: ["env:producao", "tier:os"]

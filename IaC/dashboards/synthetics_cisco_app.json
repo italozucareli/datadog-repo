@@ -1,0 +1,63 @@
+{
+  "title": "Experiência do Usuário - App Cisco",
+  "description": "Métricas de testes sintéticos: disponibilidade de API e tempo de resposta da jornada de login.",
+  "widgets": [
+    {
+      "definition": {
+        "title": "Uptime Global da API (%)",
+        "type": "query_value",
+        "requests": [
+          {
+            "q": "avg:synthetics.test_runs{servico:dns-trace,env:producao}",
+            "aggregator": "avg",
+            "conditional_formats": [
+              { "comparator": "<", "value": 99, "palette": "white_on_red" },
+              { "comparator": ">=", "value": 99, "palette": "white_on_green" }
+            ]
+          }
+        ],
+        "autoscale": true
+      },
+      "layout": { "x": 0, "y": 0, "width": 4, "height": 4 }
+    },
+    {
+      "definition": {
+        "title": "Tempo de Carregamento - Tela de Login (s)",
+        "type": "timeseries",
+        "requests": [
+          {
+            "q": "avg:synthetics.browser.duration{time:frontend} by {location}",
+            "display_type": "bars",
+            "style": {
+              "palette": "purple"
+            }
+          }
+        ]
+      },
+      "layout": { "x": 4, "y": 0, "width": 8, "height": 4 }
+    },
+    {
+      "definition": {
+        "title": "Falhas de Certificado SSL",
+        "type": "timeseries",
+        "requests": [
+          {
+            "q": "sum:synthetics.http.ssl_errors{env:producao}.as_count()",
+            "display_type": "line",
+            "style": { "palette": "red" }
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 4, "width": 12, "height": 4 }
+    }
+  ],
+  "template_variables": [
+    {
+      "name": "ambiente",
+      "prefix": "env",
+      "default": "producao"
+    }
+  ],
+  "layout_type": "ordered",
+  "is_read_only": false
+}

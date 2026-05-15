@@ -1,0 +1,15 @@
+{
+  "name": "API - Integridade de Dados (Array > 0)",
+  "type": "api",
+  "subtype": "http",
+  "config": {
+    "request": { "method": "GET", "url": "https://api.suaempresa.com/v1/products" },
+    "assertions": [
+      { "operator": "is", "type": "statusCode", "target": 200 },
+      { "operator": "validatesJSONPath", "type": "body", "target": { "jsonPath": "$", "operator": "lengthMoreThan", "targetValue": 0 } }
+    ]
+  },
+  "locations": ["aws:sa-east-1"],
+  "options": { "tick_every": 300 },
+  "tags": ["env:producao", "tier:data_integrity"]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "UI - Abertura de Modal de Edição",
+  "type": "browser",
+  "config": {
+    "request": { "method": "GET", "url": "https://cdo-fps—saemcr.app.us.cdo.cisco.com/profile" }
+  },
+  "steps": [
+    {
+      "name": "Clicar no botão 'Editar Perfil'",
+      "type": "click",
+      "params": { "element": { "userLocator": { "value": { "type": "css", "value": "button.edit-profile" } } } }
+    },
+    {
+      "name": "Verificar se o Modal Abriu",
+      "type": "assertElementPresent",
+      "params": { "element": { "userLocator": { "value": { "type": "css", "value": "div.modal-content" } } } }
+    },
+    {
+      "name": "Fechar Modal",
+      "type": "click",
+      "params": { "element": { "userLocator": { "value": { "type": "css", "value": "button.close-modal" } } } }
+    }
+  ],
+  "locations": ["aws:sa-east-1"],
+  "options": { "device_ids": ["laptop_large"], "tick_every": 3600 },
+  "tags": ["env:producao", "tier:frontend"]
+}

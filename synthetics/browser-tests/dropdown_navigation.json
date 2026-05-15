@@ -1,0 +1,27 @@
+{
+  "name": "UI - Navegação Menu Dropdown",
+  "type": "browser",
+  "config": {
+    "request": { "method": "GET", "url": "https://cdo-fps—saemcr.app.us.cdo.cisco.com/" }
+  },
+  "steps": [
+    {
+      "name": "Hover no Menu Configurações",
+      "type": "hover",
+      "params": { "element": { "userLocator": { "value": { "type": "css", "value": "nav .menu-settings" } } } }
+    },
+    {
+      "name": "Clicar no submenu 'Rede'",
+      "type": "click",
+      "params": { "element": { "userLocator": { "value": { "type": "css", "value": "nav .submenu-network" } } } }
+    },
+    {
+      "name": "Verificar se a URL mudou",
+      "type": "assertPageUrl",
+      "params": { "check": "contains", "value": "/settings/network" }
+    }
+  ],
+  "locations": ["aws:sa-east-1"],
+  "options": { "device_ids": ["laptop_large"], "tick_every": 1800 },
+  "tags": ["env:producao", "tier:frontend"]
+}

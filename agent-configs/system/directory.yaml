@@ -1,0 +1,11 @@
+init_config:
+
+instances:
+  - directory: /var/log
+    name: system_logs_dir
+    # Conta os arquivos e soma o tamanho total do diretório
+    countonly: false
+    recursive: true
+    tags:
+      - "env:producao"
+      - "tier:storage"

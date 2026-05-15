@@ -1,0 +1,14 @@
+init_config:
+
+instances:
+  - hostname: cdo-fps—saemcr.app.us.cdo.cisco.com
+    timeout: 2
+    tags:
+      - "env:producao"
+      - "network_test:icmp"
+
+  - hostname: 8.8.8.8
+    timeout: 2
+    tags:
+      - "env:producao"
+      - "network_test:google_dns"

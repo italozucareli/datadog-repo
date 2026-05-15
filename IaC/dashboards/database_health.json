@@ -1,0 +1,22 @@
+{
+  "title": "Banco de Dados - Throughput",
+  "description": "Acompanhamento de consultas por segundo nos bancos de dados.",
+  "widgets": [
+    {
+      "definition": {
+        "title": "Queries por Segundo (QPS)",
+        "type": "timeseries",
+        "requests": [
+          {
+            "q": "avg:postgresql.commits{env:producao} by {host} + avg:postgresql.rollbacks{env:producao} by {host}",
+            "display_type": "area",
+            "style": { "palette": "blue" }
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 0, "width": 12, "height": 4 }
+    }
+  ],
+  "layout_type": "ordered",
+  "is_read_only": false
+}

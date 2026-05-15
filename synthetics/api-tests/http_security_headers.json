@@ -1,0 +1,15 @@
+{
+  "name": "Segurança - Headers HSTS",
+  "type": "api",
+  "subtype": "http",
+  "config": {
+    "request": { "method": "GET", "url": "https://suaempresa.com" },
+    "assertions": [
+      { "operator": "is", "type": "statusCode", "target": 200 },
+      { "operator": "exists", "type": "header", "property": "strict-transport-security" }
+    ]
+  },
+  "locations": ["aws:sa-east-1"],
+  "options": { "tick_every": 900 },
+  "tags": ["env:producao", "tier:sec"]
+}

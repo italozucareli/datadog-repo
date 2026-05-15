@@ -1,0 +1,14 @@
+{
+  "name": "Infra - Validação de Registros MX",
+  "type": "api",
+  "subtype": "dns",
+  "config": {
+    "request": { "recordType": "MX", "domain": "suaempresa.com" },
+    "assertions": [
+      { "operator": "contains", "type": "recordSome", "property": "MX", "target": "aspmx.l.google.com." }
+    ]
+  },
+  "locations": ["aws:us-east-1"],
+  "options": { "tick_every": 3600 },
+  "tags": ["env:producao", "tier:email"]
+}

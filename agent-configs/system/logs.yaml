@@ -1,0 +1,13 @@
+# agent-configs/system/logs.yaml
+logs:
+  - type: file
+    path: /var/log/syslog
+    service: sistema-operacional
+    source: linux
+    tags: ["tier:os"]
+
+  - type: file
+    path: /var/log/nginx/access.log
+    service: webserver-nginx
+    source: nginx
+    tags: ["tier:web"]

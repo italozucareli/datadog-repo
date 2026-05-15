@@ -1,0 +1,26 @@
+name: Executar Testes Sintéticos (Datadog)
+
+on:
+  deployment_status:
+  workflow_dispatch: # Permite rodar manualmente clicando em um botão no GitHub
+
+jobs:
+  datadog-synthetics:
+    name: Validar Saúde da Aplicação
+    runs-on: ubuntu-latest
+    # Executa apenas se o deploy anterior foi um sucesso (caso integre com outras pipelines)
+    if: github.event.deployment_status.state == 'success' || github.event_name == 'workflow_dispatch'
+    
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Executar Datadog Synthetics CI
+        uses: DataDog/synthetics-ci-github-action@v1
+        with:
+          api_key: ${{ secrets.DATADOG_API_KEY }}
+          app_key: ${{ secrets.DATADOG_APP_KEY }}
+          # Utiliza o arquivo JSON de configuração para buscar quais testes rodar
+          config_path: synthetics/api-tests/cisco_app_health_check.json
+          # Opcional: Você pode passar o ID específico de um teste diretamente
+          # public_ids: 'abc-def-ghi, jkl-mno-pqr'

@@ -1,0 +1,27 @@
+{
+  "title": "Serverless - Funções AWS Lambda",
+  "description": "Erros e invocações de funções Lambda.",
+  "widgets": [
+    {
+      "definition": {
+        "title": "Taxa de Erro vs Sucesso (Lambdas)",
+        "type": "timeseries",
+        "requests": [
+          {
+            "q": "sum:aws.lambda.errors{env:producao} by {functionname}",
+            "display_type": "bars",
+            "style": { "palette": "red" }
+          },
+          {
+            "q": "sum:aws.lambda.invocations{env:producao} by {functionname}",
+            "display_type": "line",
+            "style": { "palette": "green" }
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 0, "width": 12, "height": 4 }
+    }
+  ],
+  "layout_type": "ordered",
+  "is_read_only": false
+}

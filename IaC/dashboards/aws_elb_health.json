@@ -1,0 +1,22 @@
+{
+  "title": "AWS - Load Balancers",
+  "description": "Monitoramento de erros 5XX em balanceadores de carga.",
+  "widgets": [
+    {
+      "definition": {
+        "title": "Erros 5XX no ELB/ALB",
+        "type": "timeseries",
+        "requests": [
+          {
+            "q": "sum:aws.elb.httpcode_elb_5xx{env:producao} by {loadbalancername}",
+            "display_type": "bars",
+            "style": { "palette": "white_on_red" }
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 0, "width": 12, "height": 4 }
+    }
+  ],
+  "layout_type": "ordered",
+  "is_read_only": false
+}

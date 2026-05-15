@@ -1,0 +1,13 @@
+# agent-configs/network/network.yaml
+init_config:
+
+instances:
+  - collect_connection_state: true
+    # Coleta métricas detalhadas de pacotes TCP/UDP descartados ou com erro
+    collect_connection_queues: true
+    collect_rate_metrics: true
+    # Exclui interfaces de loopback ou virtuais irrelevantes
+    excluded_interfaces:
+      - lo
+      - docker0
+      - veth*

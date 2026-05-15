@@ -1,0 +1,19 @@
+# agent-configs/network/dns_check.yaml
+init_config:
+
+instances:
+  # Teste de resolução do domínio da aplicação Cisco contra o DNS do Google
+  - name: cisco_app_resolution
+    hostname: cdo-fps—saemcr.app.us.cdo.cisco.com
+    nameserver: 8.8.8.8
+    record_type: A
+    tags:
+      - "env:producao"
+      - "app:cisco-cdo"
+
+  # Teste de resolução interna (exemplo de CNAME)
+  - name: internal_service_resolution
+    hostname: meubanco.interno.local
+    nameserver: 10.0.0.53  # DNS Interno
+    record_type: CNAME
+    resolves_as: "banco-primario.interno.local"

@@ -1,0 +1,14 @@
+init_config:
+
+instances:
+  - ip_address: 192.168.1.1
+    # Configuração para SNMP v2c (comum em roteadores locais)
+    snmp_version: 2
+    community_string: "public"
+    timeout: 5
+    retries: 2
+    tags:
+      - "env:producao"
+      - "device:cisco_router"
+    # Autodiscovery de interfaces de rede
+    use_device_id_as_hostname: true

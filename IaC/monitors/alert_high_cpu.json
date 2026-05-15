@@ -1,0 +1,18 @@
+{
+  "name": "[AVISO] Alta Utilização de CPU prolongada",
+  "type": "query alert",
+  "query": "avg(last_15m):100 - avg:system.cpu.idle{env:producao} by {host} > 90",
+  "message": "Atenção: A CPU do servidor {{host.name}} está acima de 90% há mais de 15 minutos. Possível gargalo de processamento.\n\n@slack-alertas-infra",
+  "tags": [
+    "tier:os",
+    "env:producao",
+    "severidade:alta"
+  ],
+  "options": {
+    "evaluation_delay": 60,
+    "thresholds": {
+      "critical": 90.0,
+      "warning": 80.0
+    }
+  }
+}

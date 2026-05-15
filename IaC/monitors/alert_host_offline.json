@@ -1,0 +1,21 @@
+{
+  "name": "[CRÍTICO] Host Offline (Sem comunicação)",
+  "type": "service check",
+  "query": "\"datadog.agent.up\".over(\"env:producao\").by(\"host\").last(3).count_by_status()",
+  "message": "O host {{host.name}} parou de enviar dados para o Datadog. Verifique se o servidor está ligado e se o serviço do Agent está em execução.\n\n@slack-alertas-infra",
+  "tags": [
+    "tier:os",
+    "env:producao",
+    "severidade:critica"
+  ],
+  "options": {
+    "notify_audit": false,
+    "locked": false,
+    "timeout_h": 0,
+    "new_host_delay": 300,
+    "require_full_window": true,
+    "notify_no_data": true,
+    "no_data_timeframe": 10,
+    "include_tags": true
+  }
+}

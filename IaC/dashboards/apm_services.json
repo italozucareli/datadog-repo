@@ -1,0 +1,21 @@
+{
+  "title": "APM - Saúde dos Serviços",
+  "description": "Monitoramento de latência e taxa de requisições das aplicações instrumentadas.",
+  "widgets": [
+    {
+      "definition": {
+        "title": "Latência Média por Serviço (ms)",
+        "type": "timeseries",
+        "requests": [
+          {
+            "q": "avg:trace.rack.request.duration{env:producao} by {service}",
+            "display_type": "line"
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 0, "width": 12, "height": 4 }
+    }
+  ],
+  "layout_type": "ordered",
+  "is_read_only": false
+}

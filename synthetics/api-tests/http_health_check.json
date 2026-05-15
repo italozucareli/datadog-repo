@@ -1,0 +1,15 @@
+{
+  "name": "API - Health Check Básico",
+  "type": "api",
+  "subtype": "http",
+  "config": {
+    "request": { "method": "GET", "url": "https://api.suaempresa.com/health" },
+    "assertions": [
+      { "operator": "is", "type": "statusCode", "target": 200 },
+      { "operator": "lessThan", "type": "responseTime", "target": 1000 }
+    ]
+  },
+  "locations": ["aws:sa-east-1", "aws:us-east-1"],
+  "options": { "tick_every": 60 },
+  "tags": ["env:producao", "tier:api"]
+}

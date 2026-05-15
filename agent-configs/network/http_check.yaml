@@ -1,0 +1,12 @@
+init_config:
+
+instances:
+  - name: cisco_app_http_check
+    url: https://cdo-fps—saemcr.app.us.cdo.cisco.com/health
+    timeout: 5
+    method: GET
+    # O agente alerta se a resposta demorar ou o status não for 200
+    http_response_status_code: 200
+    tags:
+      - "env:producao"
+      - "target:cisco_app"

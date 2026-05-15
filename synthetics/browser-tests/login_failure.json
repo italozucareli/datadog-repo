@@ -1,0 +1,32 @@
+{
+  "name": "Jornada - Erro de Login (Senha Incorreta)",
+  "type": "browser",
+  "config": {
+    "request": { "method": "GET", "url": "https://cdo-fps—saemcr.app.us.cdo.cisco.com/login" }
+  },
+  "steps": [
+    {
+      "name": "Preencher E-mail Válido",
+      "type": "typeText",
+      "params": { "value": "admin@cisco.com", "element": { "userLocator": { "value": { "type": "css", "value": "#email-input" } } } }
+    },
+    {
+      "name": "Preencher Senha Errada",
+      "type": "typeText",
+      "params": { "value": "senha_errada_123", "element": { "userLocator": { "value": { "type": "css", "value": "#password-input" } } } }
+    },
+    {
+      "name": "Clicar em Entrar",
+      "type": "click",
+      "params": { "element": { "userLocator": { "value": { "type": "css", "value": "#login-submit" } } } }
+    },
+    {
+      "name": "Validar Toast de Erro Visível",
+      "type": "assertElementContent",
+      "params": { "value": "Credenciais inválidas", "element": { "userLocator": { "value": { "type": "css", "value": ".toast-error" } } } }
+    }
+  ],
+  "locations": ["aws:sa-east-1"],
+  "options": { "device_ids": ["laptop_large"], "tick_every": 1800 },
+  "tags": ["env:producao", "tier:frontend"]
+}

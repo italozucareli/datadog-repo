@@ -1,0 +1,39 @@
+name: Deploy de Dashboards (Datadog)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'IaC/dashboards/**/*.json'
+      - 'scripts/management/deploy_dashboards.py'
+
+jobs:
+  deploy-dashboards:
+    name: Publicar Dashboards na API do Datadog
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+
+      - name: Instalar dependências da API
+        run: |
+          python -m pip install --upgrade pip
+          pip install datadog-api-client
+
+      - name: Executar Script de Deploy
+        env:
+          # Os secrets devem ser cadastrados no GitHub: Settings > Secrets and variables > Actions
+          DD_API_KEY: ${{ secrets.DATADOG_API_KEY }}
+          DD_APP_KEY: ${{ secrets.DATADOG_APP_KEY }}
+          DD_SITE: "datadoghq.com" # Altere se a sua conta estiver em uma região diferente (ex: us3.datadoghq.com)
+        run: |
+          echo "Iniciando o deploy dos dashboards..."
+          python scripts/management/deploy_dashboards.py
+          echo "Deploy finalizado com sucesso!"

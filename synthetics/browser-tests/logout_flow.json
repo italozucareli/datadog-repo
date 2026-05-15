@@ -1,0 +1,27 @@
+{
+  "name": "Jornada - Logout da Aplicação",
+  "type": "browser",
+  "config": {
+    "request": { "method": "GET", "url": "https://cdo-fps—saemcr.app.us.cdo.cisco.com/dashboard" }
+  },
+  "steps": [
+    {
+      "name": "Clicar na Foto de Perfil",
+      "type": "click",
+      "params": { "element": { "userLocator": { "value": { "type": "css", "value": "img.avatar" } } } }
+    },
+    {
+      "name": "Clicar em Sair / Logout",
+      "type": "click",
+      "params": { "element": { "userLocator": { "value": { "type": "css", "value": "a.logout-button" } } } }
+    },
+    {
+      "name": "Verificar Redirecionamento para Login",
+      "type": "assertPageUrl",
+      "params": { "check": "contains", "value": "/login" }
+    }
+  ],
+  "locations": ["aws:sa-east-1"],
+  "options": { "device_ids": ["laptop_large"], "tick_every": 3600 },
+  "tags": ["env:producao", "tier:security"]
+}

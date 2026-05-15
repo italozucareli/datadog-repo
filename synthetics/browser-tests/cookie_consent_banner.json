@@ -1,0 +1,27 @@
+{
+  "name": "UI - Aceite de Banner de Cookies",
+  "type": "browser",
+  "config": {
+    "request": { "method": "GET", "url": "https://cdo-fps—saemcr.app.us.cdo.cisco.com/" }
+  },
+  "steps": [
+    {
+      "name": "Verificar se o Banner está presente",
+      "type": "assertElementPresent",
+      "params": { "element": { "userLocator": { "value": { "type": "css", "value": "#cookie-consent-banner" } } } }
+    },
+    {
+      "name": "Clicar em 'Aceitar Todos'",
+      "type": "click",
+      "params": { "element": { "userLocator": { "value": { "type": "css", "value": "#btn-accept-cookies" } } } }
+    },
+    {
+      "name": "Garantir que o Banner desapareceu",
+      "type": "assertElementNotPresent",
+      "params": { "element": { "userLocator": { "value": { "type": "css", "value": "#cookie-consent-banner" } } } }
+    }
+  ],
+  "locations": ["aws:sa-east-1"],
+  "options": { "device_ids": ["laptop_large"], "tick_every": 3600 },
+  "tags": ["env:producao", "tier:compliance"]
+}

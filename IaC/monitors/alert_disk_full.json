@@ -1,0 +1,17 @@
+{
+  "name": "[CRÍTICO] Espaço em Disco Esgotando",
+  "type": "query alert",
+  "query": "max(last_5m):avg:system.disk.in_use{env:producao} by {host,device} > 0.90",
+  "message": "AÇÃO IMEDIATA: O volume {{device.name}} no host {{host.name}} ultrapassou 90% de uso. Risco iminente de falha em banco de dados e logs.\n\n@pagerduty-infra",
+  "tags": [
+    "tier:os",
+    "env:producao",
+    "severidade:critica"
+  ],
+  "options": {
+    "thresholds": {
+      "critical": 0.9,
+      "warning": 0.8
+    }
+  }
+}

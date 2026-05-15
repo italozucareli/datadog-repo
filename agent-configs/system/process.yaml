@@ -1,0 +1,16 @@
+# agent-configs/system/process.yaml
+init_config:
+
+instances:
+  # Monitorar se o serviço SSH está rodando
+  - name: ssh
+    search_string: ['sshd']
+    exact_match: false
+    
+  # Monitorar scripts Python de automação que estejam rodando no background
+  - name: python_automations
+    search_string: ['python3', 'automacao.py']
+    exact_match: false
+    thresholds:
+      critical:
+        - 1   # Alerta se houver menos de 1 processo rodando

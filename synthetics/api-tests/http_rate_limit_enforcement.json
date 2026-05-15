@@ -1,0 +1,19 @@
+{
+  "name": "Segurança - Proteção Rate Limit Funcional",
+  "type": "api",
+  "subtype": "http",
+  "config": {
+    "request": { 
+      "method": "GET", 
+      "url": "https://api.suaempresa.com/v1/heavy-endpoint",
+      "headers": { "X-Simulate-Spam": "true" } 
+    },
+    "assertions": [
+      { "operator": "is", "type": "statusCode", "target": 429 },
+      { "operator": "exists", "type": "header", "property": "retry-after" }
+    ]
+  },
+  "locations": ["aws:sa-east-1"],
+  "options": { "tick_every": 3600 },
+  "tags": ["env:producao", "tier:sec_waf"]
+}

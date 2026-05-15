@@ -1,0 +1,15 @@
+{
+  "name": "Infra - Validação de Certificado SSL",
+  "type": "api",
+  "subtype": "ssl",
+  "config": {
+    "request": { "host": "cdo-fps—saemcr.app.us.cdo.cisco.com", "port": 443 },
+    "assertions": [
+      { "operator": "moreThan", "type": "certificate", "target": 15 },
+      { "operator": "is", "type": "tlsVersion", "target": "TLSv1.3" }
+    ]
+  },
+  "locations": ["aws:sa-east-1"],
+  "options": { "tick_every": 21600 },
+  "tags": ["env:producao", "tier:sec"]
+}

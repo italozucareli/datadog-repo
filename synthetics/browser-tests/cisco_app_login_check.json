@@ -1,0 +1,37 @@
+{
+  "name": "Jornada de Usuário - Tela de Login",
+  "type": "browser",
+  "config": {
+    "assertions": [],
+    "variables": [],
+    "request": {
+      "method": "GET",
+      "url": "https://cdo-fps—saemcr.app.us.cdo.cisco.com/login"
+    },
+    "setCookie": "datadog-synthetic-testing=true"
+  },
+  "steps": [
+    {
+      "name": "Verificar se o botão de Login está visível",
+      "type": "assertElementPresent",
+      "params": {
+        "element": {
+          "userLocator": {
+            "value": {
+              "type": "css",
+              "value": "#login-submit-button"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "locations": [
+    "aws:sa-east-1"
+  ],
+  "options": {
+    "device_ids": ["laptop_large"],
+    "tick_every": 300
+  },
+  "tags": ["env:producao", "time:frontend"]
+}

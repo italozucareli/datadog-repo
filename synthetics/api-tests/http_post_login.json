@@ -1,0 +1,20 @@
+{
+  "name": "API - Fluxo de Login",
+  "type": "api",
+  "subtype": "http",
+  "config": {
+    "request": {
+      "method": "POST",
+      "url": "https://api.suaempresa.com/v1/auth/login",
+      "body": "{\"username\":\"test_user\",\"password\":\"secure123\"}",
+      "headers": { "Content-Type": "application/json" }
+    },
+    "assertions": [
+      { "operator": "is", "type": "statusCode", "target": 200 },
+      { "operator": "validatesJSONPath", "type": "body", "target": { "jsonPath": "$.access_token", "operator": "exists" } }
+    ]
+  },
+  "locations": ["aws:sa-east-1"],
+  "options": { "tick_every": 300 },
+  "tags": ["env:producao", "tier:auth"]
+}

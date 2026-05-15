@@ -1,0 +1,27 @@
+{
+  "name": "Jornada - Busca de Conteúdo",
+  "type": "browser",
+  "config": {
+    "request": { "method": "GET", "url": "https://cdo-fps—saemcr.app.us.cdo.cisco.com/dashboard" }
+  },
+  "steps": [
+    {
+      "name": "Digitar termo na busca",
+      "type": "typeText",
+      "params": { "value": "firewall configuration", "element": { "userLocator": { "value": { "type": "css", "value": "input.search-bar" } } } }
+    },
+    {
+      "name": "Pressionar Enter",
+      "type": "pressKey",
+      "params": { "value": "Enter" }
+    },
+    {
+      "name": "Validar presença de resultados",
+      "type": "assertElementPresent",
+      "params": { "element": { "userLocator": { "value": { "type": "css", "value": "ul.search-results > li" } } } }
+    }
+  ],
+  "locations": ["aws:sa-east-1"],
+  "options": { "device_ids": ["laptop_large"], "tick_every": 900 },
+  "tags": ["env:producao", "tier:frontend"]
+}

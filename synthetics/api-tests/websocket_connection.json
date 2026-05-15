@@ -1,0 +1,18 @@
+{
+  "name": "API - Conexão WebSocket (Tempo Real)",
+  "type": "api",
+  "subtype": "websocket",
+  "config": {
+    "request": {
+      "url": "wss://ws.suaempresa.com/stream",
+      "message": "{\"action\":\"subscribe\",\"channel\":\"updates\"}"
+    },
+    "assertions": [
+      { "operator": "contains", "type": "string", "target": "subscribed_successfully" },
+      { "operator": "lessThan", "type": "responseTime", "target": 500 }
+    ]
+  },
+  "locations": ["aws:sa-east-1"],
+  "options": { "tick_every": 60 },
+  "tags": ["env:producao", "tier:ws"]
+}

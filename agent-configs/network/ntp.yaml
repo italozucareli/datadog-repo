@@ -1,0 +1,11 @@
+init_config:
+
+instances:
+  - offset_threshold: 60
+    port: 123
+    version: 3
+    timeout: 5
+    host: pool.ntp.org
+    tags:
+      - "env:producao"
+      - "tier:infra_base"

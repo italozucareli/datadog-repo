@@ -1,0 +1,14 @@
+{
+  "name": "Segurança - Bucket S3 Privado",
+  "type": "api",
+  "subtype": "http",
+  "config": {
+    "request": { "method": "GET", "url": "https://meubucket-confidencial.s3.sa-east-1.amazonaws.com" },
+    "assertions": [
+      { "operator": "is", "type": "statusCode", "target": 403 }
+    ]
+  },
+  "locations": ["aws:sa-east-1"],
+  "options": { "tick_every": 900 },
+  "tags": ["env:producao", "tier:storage_sec"]
+}

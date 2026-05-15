@@ -1,0 +1,11 @@
+init_config:
+
+instances:
+  - server: cdo-fps—saemcr.app.us.cdo.cisco.com
+    port: 443
+    # Alerta se faltarem menos de 15 dias para expirar
+    days_warning: 15
+    days_critical: 7
+    tags:
+      - "env:producao"
+      - "sec:ssl_cert"

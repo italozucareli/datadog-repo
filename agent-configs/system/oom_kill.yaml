@@ -1,0 +1,8 @@
+init_config:
+
+instances:
+  # Esta integração requer que o módulo 'system-probe' esteja ativo no datadog.yaml
+  - collect_oom_kill: true
+    tags:
+      - "env:producao"
+      - "tier:os_kernel"

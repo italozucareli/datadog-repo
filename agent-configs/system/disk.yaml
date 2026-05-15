@@ -1,0 +1,13 @@
+# agent-configs/system/disk.yaml
+init_config:
+
+instances:
+  - use_mount: true
+    # Ignora partições virtuais e foca apenas em discos reais
+    file_system_exclude:
+      - tmpfs
+      - devtmpfs
+      - none
+      - overlay
+      - shm
+      - squashfs

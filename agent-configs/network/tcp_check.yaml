@@ -1,0 +1,10 @@
+init_config:
+
+instances:
+  - name: cisco_app_tcp_443
+    host: cdo-fps—saemcr.app.us.cdo.cisco.com
+    port: 443
+    timeout: 3
+    tags:
+      - "env:producao"
+      - "protocolo:https"

@@ -1,0 +1,15 @@
+{
+  "name": "[ALERTA] Teste Sintético da API Falhando",
+  "type": "synthetics alert",
+  "query": "synthetics(\"Check de Disponibilidade - Cisco App\").last(3).count_by_status()",
+  "message": "O teste de disponibilidade da API falhou nos últimos 3 checks consecutivos. Verifique os balanceadores de carga e a saúde do backend.\n\n@slack-alertas-app",
+  "tags": [
+    "tier:app",
+    "env:producao",
+    "severidade:alta"
+  ],
+  "options": {
+    "notify_no_data": false,
+    "locked": false
+  }
+}

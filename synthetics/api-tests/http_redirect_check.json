@@ -1,0 +1,15 @@
+{
+  "name": "API - Validação de Redirecionamento HTTP -> HTTPS",
+  "type": "api",
+  "subtype": "http",
+  "config": {
+    "request": { "method": "GET", "url": "http://suaempresa.com" },
+    "assertions": [
+      { "operator": "is", "type": "statusCode", "target": 301 },
+      { "operator": "contains", "type": "header", "property": "location", "target": "https://suaempresa.com/" }
+    ]
+  },
+  "locations": ["aws:sa-east-1"],
+  "options": { "tick_every": 300, "follow_redirects": false },
+  "tags": ["env:producao", "tier:web"]
+}

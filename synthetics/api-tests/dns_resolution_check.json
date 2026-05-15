@@ -1,0 +1,14 @@
+{
+  "name": "Infra - Resolução DNS (Record A)",
+  "type": "api",
+  "subtype": "dns",
+  "config": {
+    "request": { "recordType": "A", "domain": "api.suaempresa.com" },
+    "assertions": [
+      { "operator": "contains", "type": "recordSome", "property": "A", "target": "203.0.113.10" }
+    ]
+  },
+  "locations": ["aws:sa-east-1"],
+  "options": { "tick_every": 60 },
+  "tags": ["env:producao", "tier:network"]
+}

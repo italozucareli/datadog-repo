@@ -1,0 +1,22 @@
+{
+  "title": "Containers - Reinicializações",
+  "description": "Mapeamento de instabilidade em containers.",
+  "widgets": [
+    {
+      "definition": {
+        "title": "Containers Reiniciados (Restart Count)",
+        "type": "timeseries",
+        "requests": [
+          {
+            "q": "max:kubernetes.containers.restarts{env:producao} by {kube_deployment}",
+            "display_type": "bars",
+            "style": { "palette": "orange" }
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 0, "width": 12, "height": 4 }
+    }
+  ],
+  "layout_type": "ordered",
+  "is_read_only": false
+}

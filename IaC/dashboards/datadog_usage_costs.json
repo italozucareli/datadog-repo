@@ -1,0 +1,22 @@
+{
+  "title": "Administração - Consumo Datadog",
+  "description": "Volume de dados e hosts reportando para controle de custos.",
+  "widgets": [
+    {
+      "definition": {
+        "title": "Total de Hosts Faturáveis (Ativos)",
+        "type": "timeseries",
+        "requests": [
+          {
+            "q": "max:datadog.estimated_usage.hosts{*}",
+            "display_type": "line",
+            "style": { "palette": "classic" }
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 0, "width": 12, "height": 4 }
+    }
+  ],
+  "layout_type": "ordered",
+  "is_read_only": false
+}

@@ -1,0 +1,20 @@
+{
+  "name": "API - Consulta GraphQL (Users)",
+  "type": "api",
+  "subtype": "http",
+  "config": {
+    "request": {
+      "method": "POST",
+      "url": "https://api.suaempresa.com/graphql",
+      "body": "{\"query\":\"query { currentUser { id name } }\"}",
+      "headers": { "Content-Type": "application/json", "Authorization": "Bearer token_aqui" }
+    },
+    "assertions": [
+      { "operator": "is", "type": "statusCode", "target": 200 },
+      { "operator": "validatesJSONPath", "type": "body", "target": { "jsonPath": "$.data.currentUser.id", "operator": "exists" } }
+    ]
+  },
+  "locations": ["aws:sa-east-1"],
+  "options": { "tick_every": 60 },
+  "tags": ["env:producao", "tier:api_gql"]
+}

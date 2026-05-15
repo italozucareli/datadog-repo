@@ -1,0 +1,22 @@
+{
+  "title": "Scripts Customizados - Execuções",
+  "description": "Acompanhamento de processos Python de automação rodando nos hosts.",
+  "widgets": [
+    {
+      "definition": {
+        "title": "Processos Python Ativos (Automacao)",
+        "type": "timeseries",
+        "requests": [
+          {
+            "q": "avg:system.processes.number{process_name:python_automations} by {host}",
+            "display_type": "bars",
+            "style": { "palette": "teal" }
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 0, "width": 12, "height": 4 }
+    }
+  ],
+  "layout_type": "ordered",
+  "is_read_only": false
+}

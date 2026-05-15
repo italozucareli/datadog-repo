@@ -1,0 +1,20 @@
+{
+  "name": "API - Validação de Bad Request",
+  "type": "api",
+  "subtype": "http",
+  "config": {
+    "request": {
+      "method": "POST",
+      "url": "https://api.suaempresa.com/v1/users",
+      "body": "{}",
+      "headers": { "Content-Type": "application/json" }
+    },
+    "assertions": [
+      { "operator": "is", "type": "statusCode", "target": 400 },
+      { "operator": "validatesJSONPath", "type": "body", "target": { "jsonPath": "$.error", "operator": "contains", "targetValue": "Missing fields" } }
+    ]
+  },
+  "locations": ["aws:sa-east-1"],
+  "options": { "tick_every": 3600 },
+  "tags": ["env:producao", "tier:api_qa"]
+}

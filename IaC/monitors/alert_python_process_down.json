@@ -1,0 +1,16 @@
+{
+  "name": "[CRÍTICO] Automação Python Inativa",
+  "type": "query alert",
+  "query": "avg(last_5m):avg:system.processes.number{process_name:python_automations,env:producao} by {host} < 1",
+  "message": "O processo de automação Python (python_automations) não foi encontrado no host {{host.name}}. A rotina de testes de infraestrutura pode estar comprometida.\n\n@slack-alertas-infra",
+  "tags": [
+    "tier:automacao",
+    "env:producao",
+    "severidade:critica"
+  ],
+  "options": {
+    "thresholds": {
+      "critical": 1
+    }
+  }
+}

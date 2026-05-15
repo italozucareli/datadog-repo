@@ -1,0 +1,40 @@
+{
+  "title": "Visão Geral - DNS Trace & Latência",
+  "description": "Painel automatizado via repositório para acompanhar tempos de resolução.",
+  "widgets": [
+    {
+      "definition": {
+        "title": "Tempo de Resolução DNS (ms)",
+        "title_size": "16",
+        "title_align": "left",
+        "type": "timeseries",
+        "requests": [
+          {
+            "q": "avg:custom.dns.trace.latency{env:producao} by {target_domain}",
+            "display_type": "line",
+            "style": {
+              "palette": "dog_classic",
+              "line_type": "solid",
+              "line_width": "normal"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 12,
+        "height": 4
+      }
+    }
+  ],
+  "template_variables": [
+    {
+      "name": "ambiente",
+      "prefix": "env",
+      "default": "producao"
+    }
+  ],
+  "layout_type": "ordered",
+  "is_read_only": false
+}

@@ -1,0 +1,20 @@
+{
+  "name": "[ALERTA] Anomalia: Queda Brusca no Tráfego de Rede",
+  "type": "query alert",
+  "query": "avg(last_10m):anomalies(avg:system.net.bytes_rcvd{env:producao}, 'basic', 2) > 1",
+  "message": "Foi detectada uma queda anormal no tráfego de rede de entrada em relação ao padrão histórico. Verifique firewalls, roteamento ou problemas de ISP.\n\n@slack-redes",
+  "tags": [
+    "tier:network",
+    "env:producao",
+    "severidade:alta"
+  ],
+  "options": {
+    "threshold_windows": {
+      "recovery_window": "last_10m",
+      "trigger_window": "last_10m"
+    },
+    "thresholds": {
+      "critical": 1.0
+    }
+  }
+}

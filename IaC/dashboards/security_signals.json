@@ -1,0 +1,22 @@
+{
+  "title": "Segurança - Sinais e Ameaças",
+  "description": "Monitoramento de sinais de segurança e anomalias detectadas.",
+  "widgets": [
+    {
+      "definition": {
+        "title": "Eventos Críticos de Segurança",
+        "type": "timeseries",
+        "requests": [
+          {
+            "q": "security_signals(\"status:high OR status:critical\").index(\"*\").rollup(\"count\")",
+            "display_type": "area",
+            "style": { "palette": "red" }
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 0, "width": 12, "height": 4 }
+    }
+  ],
+  "layout_type": "ordered",
+  "is_read_only": false
+}

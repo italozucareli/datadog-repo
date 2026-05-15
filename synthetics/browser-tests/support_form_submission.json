@@ -1,0 +1,32 @@
+{
+  "name": "Jornada - Envio de Ticket de Suporte",
+  "type": "browser",
+  "config": {
+    "request": { "method": "GET", "url": "https://cdo-fps—saemcr.app.us.cdo.cisco.com/support" }
+  },
+  "steps": [
+    {
+      "name": "Preencher Assunto",
+      "type": "typeText",
+      "params": { "value": "Problema de Conectividade", "element": { "userLocator": { "value": { "type": "css", "value": "input[name='subject']" } } } }
+    },
+    {
+      "name": "Preencher Descrição",
+      "type": "typeText",
+      "params": { "value": "Automated test description", "element": { "userLocator": { "value": { "type": "css", "value": "textarea[name='description']" } } } }
+    },
+    {
+      "name": "Clicar em Enviar",
+      "type": "click",
+      "params": { "element": { "userLocator": { "value": { "type": "css", "value": "button.submit-ticket" } } } }
+    },
+    {
+      "name": "Validar Sucesso",
+      "type": "assertElementContent",
+      "params": { "value": "Ticket criado com sucesso", "element": { "userLocator": { "value": { "type": "css", "value": ".ticket-success-message" } } } }
+    }
+  ],
+  "locations": ["aws:sa-east-1"],
+  "options": { "device_ids": ["laptop_large"], "tick_every": 7200 },
+  "tags": ["env:producao", "tier:frontend"]
+}

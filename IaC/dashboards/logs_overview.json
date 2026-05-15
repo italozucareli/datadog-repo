@@ -1,0 +1,22 @@
+{
+  "title": "Logs - Visão Geral de Erros",
+  "description": "Contagem e evolução de logs com status de erro ou aviso.",
+  "widgets": [
+    {
+      "definition": {
+        "title": "Taxa de Erros e Avisos (Logs)",
+        "type": "timeseries",
+        "requests": [
+          {
+            "q": "logs(\"status:error OR status:warn\").index(\"*\").rollup(\"count\").by(\"status\")",
+            "display_type": "bars",
+            "style": { "palette": "red_to_green" }
+          }
+        ]
+      },
+      "layout": { "x": 0, "y": 0, "width": 12, "height": 4 }
+    }
+  ],
+  "layout_type": "ordered",
+  "is_read_only": false
+}

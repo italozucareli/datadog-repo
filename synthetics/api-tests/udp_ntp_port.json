@@ -1,0 +1,14 @@
+{
+  "name": "Rede - Disponibilidade Porta UDP NTP",
+  "type": "api",
+  "subtype": "udp",
+  "config": {
+    "request": { "host": "ntp.suaempresa.com", "port": 123 },
+    "assertions": [
+      { "operator": "lessThan", "type": "responseTime", "target": 100 }
+    ]
+  },
+  "locations": ["aws:sa-east-1"],
+  "options": { "tick_every": 300 },
+  "tags": ["env:producao", "tier:network"]
+}

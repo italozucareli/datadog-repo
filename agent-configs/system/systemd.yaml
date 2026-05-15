@@ -1,0 +1,11 @@
+init_config:
+
+instances:
+  # Monitora serviços específicos para garantir que estão "running"
+  - unit_names:
+      - ssh.service
+      - cron.service
+      - networking.service
+    tags:
+      - "env:producao"
+      - "tier:os_service"

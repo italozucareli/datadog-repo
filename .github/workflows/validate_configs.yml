@@ -1,0 +1,35 @@
+name: Validar Configurações (YAML e JSON)
+
+on:
+  pull_request:
+    paths:
+      - 'agent-configs/**/*.yaml'
+      - 'IaC/**/*.json'
+      - 'synthetics/**/*.json'
+
+jobs:
+  validate-yaml-json:
+    name: Linting de YAML e JSON
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Instalar ferramentas de Linting (yamllint e jq)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y yamllint jq
+
+      - name: Validar arquivos YAML (Datadog Agent)
+        run: |
+          echo "Testando sintaxe dos arquivos de configuração do Agent..."
+          # Usa uma configuração relaxada do yamllint nativa
+          yamllint -d relaxed agent-configs/
+
+      - name: Validar arquivos JSON (Dashboards, Monitores e Synthetics)
+        run: |
+          echo "Testando sintaxe dos arquivos JSON..."
+          for file in $(find IaC synthetics -name '*.json'); do
+            jq empty "$file" || (echo "Erro de sintaxe no arquivo: $file" && exit 1)
+          done
+          echo "Todos os arquivos JSON estão válidos!"

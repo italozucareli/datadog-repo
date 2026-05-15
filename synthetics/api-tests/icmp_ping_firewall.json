@@ -1,0 +1,15 @@
+{
+  "name": "Rede - Ping (ICMP) Firewall",
+  "type": "api",
+  "subtype": "icmp",
+  "config": {
+    "request": { "host": "198.51.100.1", "numberOfPings": 4 },
+    "assertions": [
+      { "operator": "is", "type": "packetLossPercentage", "target": 0 },
+      { "operator": "lessThan", "type": "responseTime", "target": 50 }
+    ]
+  },
+  "locations": ["aws:sa-east-1"],
+  "options": { "tick_every": 60 },
+  "tags": ["env:producao", "tier:network"]
+}

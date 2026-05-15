@@ -1,0 +1,17 @@
+{
+  "name": "[ALERTA] Taxa de Erros Elevada (APM)",
+  "type": "query alert",
+  "query": "avg(last_5m):sum:trace.rack.request.errors{env:producao} / sum:trace.rack.request.hits{env:producao} > 0.05",
+  "message": "A taxa de erros da aplicação ultrapassou 5% nos últimos 5 minutos. Investigue os traces no APM para encontrar o gargalo no código ou banco de dados.\n\n@slack-devs",
+  "tags": [
+    "tier:app",
+    "env:producao",
+    "severidade:alta"
+  ],
+  "options": {
+    "thresholds": {
+      "critical": 0.05,
+      "warning": 0.02
+    }
+  }
+}
